@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Config\AppConfig;
 use App\Config\Database;
 use App\Exceptions\ApiException;
 use App\Exceptions\ForbiddenException;
@@ -256,7 +257,7 @@ class PortalController
         }
 
         // Upload version
-        $storageDir = dirname(__DIR__, 2) . "/backend/storage/private_uploads/projects/{$projectId}";
+        $storageDir = AppConfig::storagePath() . "/private_uploads/projects/{$projectId}";
         if (!is_dir($storageDir)) {
             @mkdir($storageDir, 0750, true);
         }
@@ -279,7 +280,7 @@ class PortalController
 
         $versionId = $this->docRepo->addVersion($docId, [
             'version_number' => '1.0',
-            'file_path'      => $targetPath,
+            'file_path'      => AppConfig::toStorageRelative($targetPath),
             'filename'       => $file['name'],
             'mime_type'      => $mime,
             'file_size'      => $fileSize,

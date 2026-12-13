@@ -12,6 +12,28 @@ import Textarea from '../../components/form/Textarea';
 import Select from '../../components/form/Select';
 import { Plus, Edit2, Trash2, Building2 } from 'lucide-react';
 
+const EMPLOYMENT_TYPES = ['Full-time', 'Part-time', 'Contract', 'Hybrid', 'Remote'];
+
+// The API uses sector / employment_type / application_deadline; the UI uses department / type / deadline.
+const fromApi = (j) => ({
+  ...j,
+  department: j.department ?? j.sector ?? '',
+  type: j.type ?? j.employment_type ?? 'Full-time',
+  deadline: j.deadline ?? j.application_deadline ?? null,
+});
+
+const toApi = (form) => ({
+  title: form.title,
+  slug: form.slug,
+  sector: form.department,
+  location: form.location,
+  employment_type: form.type,
+  application_deadline: form.deadline || null,
+  status: form.status,
+  description: form.description,
+  requirements: form.requirements,
+});
+
 export default function JobListPage() {
   const [jobs, setJobs] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -27,7 +49,7 @@ export default function JobListPage() {
     slug: '',
     department: '',
     location: '',
-    type: 'full_time',
+    type: 'Full-time',
     deadline: '',
     status: 'open',
     description: '',
@@ -41,7 +63,7 @@ export default function JobListPage() {
     setIsLoading(true);
     try {
       const res = await api.get('/api/v1/admin/jobs');
-      setJobs(res?.data || []);
+      setJobs((res?.data || []).map(fromApi));
     } catch (err) {
       showError(err.message || 'Failed to fetch job postings');
     } finally {
@@ -60,8 +82,8 @@ export default function JobListPage() {
       slug: '',
       department: 'Carbon Auditing',
       location: 'New Delhi / Remote',
-      type: 'full_time',
-      deadline: '2026-12-31',
+      type: 'Full-time',
+      deadline: '',
       status: 'open',
       description: '',
       requirements: '',
@@ -69,14 +91,23 @@ export default function JobListPage() {
     setIsModalOpen(true);
   };
 
-  const openEditModal = (item) => {
+  const openEditModal = async (listItem) => {
+    // The list endpoint omits description/requirements, so load the full record first.
+    let item = listItem;
+    try {
+      const res = await api.get(`/api/v1/admin/jobs/${listItem.id}`);
+      if (res?.data) item = fromApi(res.data);
+    } catch (err) {
+      showError(err.message || 'Failed to load job details');
+      return;
+    }
     setEditingJob(item);
     setForm({
       title: item.title || '',
       slug: item.slug || '',
       department: item.department || '',
       location: item.location || '',
-      type: item.type || 'full_time',
+      type: EMPLOYMENT_TYPES.includes(item.type) ? item.type : 'Full-time',
       deadline: item.deadline ? item.deadline.substring(0, 10) : '',
       status: item.status || 'open',
       description: item.description || '',
@@ -100,10 +131,10 @@ export default function JobListPage() {
     setIsSaving(true);
     try {
       if (editingJob) {
-        await api.put(`/api/v1/admin/jobs/${editingJob.id}`, form);
+        await api.put(`/api/v1/admin/jobs/${editingJob.id}`, toApi(form));
         showSuccess('Job opening updated.');
       } else {
-        await api.post('/api/v1/admin/jobs', form);
+        await api.post('/api/v1/admin/jobs', toApi(form));
         showSuccess('Job vacancy posted.');
       }
       setIsModalOpen(false);
@@ -152,7 +183,7 @@ export default function JobListPage() {
     {
       key: 'type',
       label: 'Employment Type',
-      render: (item) => <Badge text={item.type.replace('_', ' ')} />,
+      render: (item) => <Badge text={item.type || '—'} />,
     },
     {
       key: 'deadline',
@@ -261,7 +292,7 @@ export default function JobListPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
             <Input
-              label="Department"
+              label="Sector / Department"
               value={form.department}
               onChange={(e) => setForm({ ...form, department: e.target.value })}
               placeholder="Auditing & Validation"
@@ -276,12 +307,7 @@ export default function JobListPage() {
               label="Employment Type"
               value={form.type}
               onChange={(e) => setForm({ ...form, type: e.target.value })}
-              options={[
-                { value: 'full_time', label: 'Full Time' },
-                { value: 'part_time', label: 'Part Time' },
-                { value: 'contract', label: 'Contractor' },
-                { value: 'remote', label: 'Fully Remote' },
-              ]}
+              options={EMPLOYMENT_TYPES.map((t) => ({ value: t, label: t }))}
             />
           </div>
 

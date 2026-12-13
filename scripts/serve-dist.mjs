@@ -30,7 +30,12 @@ function proxy(req, res) {
       port: API_TARGET.port || 80,
       path: req.url,
       method: req.method,
-      headers: { ...req.headers, host: API_TARGET.host },
+      // Like Vercel, forward the visitor's IP so the API can rate-limit per client.
+      headers: {
+        ...req.headers,
+        host: API_TARGET.host,
+        'x-forwarded-for': req.socket.remoteAddress?.replace(/^::ffff:/, '') || '',
+      },
     },
     (up) => {
       res.writeHead(up.statusCode || 502, up.headers);

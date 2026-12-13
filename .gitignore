@@ -48,3 +48,5 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+docker/initdb/*.sql
+docker/local-admin.txt

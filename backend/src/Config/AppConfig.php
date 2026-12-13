@@ -68,4 +68,41 @@ class AppConfig
         $rel = (string)Env::get('STORAGE_PATH', 'storage');
         return dirname(__DIR__, 2) . '/' . trim($rel, '/');
     }
+
+    /**
+     * Convert an absolute path inside the storage folder into a portable path
+     * relative to it (e.g. "private_uploads/projects/1/doc.pdf") for saving in the DB.
+     */
+    public static function toStorageRelative(string $absolutePath): string
+    {
+        $root = str_replace('\\', '/', self::storagePath()) . '/';
+        $path = str_replace('\\', '/', $absolutePath);
+        return str_starts_with($path, $root) ? substr($path, strlen($root)) : $path;
+    }
+
+    /**
+     * Resolve a stored file path to an absolute path on this server.
+     * Accepts storage-relative paths and legacy absolute paths saved on another machine
+     * (e.g. "D:\old\backend/storage/private_uploads/..."), which are re-rooted onto storagePath().
+     */
+    public static function resolveStoragePath(string $storedPath): string
+    {
+        if ($storedPath === '') {
+            return '';
+        }
+        $path = str_replace('\\', '/', $storedPath);
+        $isAbsolute = str_starts_with($path, '/') || preg_match('#^[A-Za-z]:/#', $path) === 1;
+
+        if (!$isAbsolute) {
+            return self::storagePath() . '/' . ltrim($path, '/');
+        }
+        if (file_exists($storedPath)) {
+            return $storedPath;
+        }
+        $marker = strrpos($path, '/storage/');
+        if ($marker !== false) {
+            return self::storagePath() . '/' . substr($path, $marker + strlen('/storage/'));
+        }
+        return $storedPath;
+    }
 }

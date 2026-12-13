@@ -22,6 +22,8 @@ import {
   Plus,
   Send,
   UserCheck,
+  FolderOpen,
+  RefreshCw,
 } from 'lucide-react';
 import { api } from '../../api/client';
 import { useNotification } from '../../context/NotificationContext';

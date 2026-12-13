@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Admin;
 
+use App\Config\AppConfig;
 use App\Config\Database;
 use App\Exceptions\NotFoundException;
 use App\Exceptions\ValidationException;
@@ -152,8 +153,9 @@ class AdminApplicationController
             throw new NotFoundException("Job application with ID {$id} not found.");
         }
 
-        if (!empty($app['private_resume_path']) && file_exists((string)$app['private_resume_path'])) {
-            @unlink((string)$app['private_resume_path']);
+        $resumePath = AppConfig::resolveStoragePath((string)($app['private_resume_path'] ?? ''));
+        if ($resumePath !== '' && file_exists($resumePath)) {
+            @unlink($resumePath);
         }
 
         $this->pdo->prepare("DELETE FROM job_applications WHERE id = :id")->execute(['id' => $id]);
@@ -177,7 +179,7 @@ class AdminApplicationController
             throw new NotFoundException("Job application with ID {$id} not found.");
         }
 
-        $filePath = (string)($app['private_resume_path'] ?? '');
+        $filePath = AppConfig::resolveStoragePath((string)($app['private_resume_path'] ?? ''));
         if (empty($filePath) || !file_exists($filePath)) {
             throw new NotFoundException("Resume document file not found on server.");
         }

@@ -27,11 +27,13 @@ npm run dev          # public site  → http://localhost:5173
 npm run dev:admin    # admin portal → http://localhost:5174/admin/
 ```
 
-Both dev servers proxy `/api` to the PHP backend at `http://localhost:8000`:
+Both dev servers proxy `/api` to the PHP backend at `http://localhost:8000`. The easiest way to
+run the backend is Docker (PHP 8.3 + MariaDB; drop a `.sql` dump into `docker/initdb/` first to seed it):
 
 ```bash
-cp backend/.env.example backend/.env   # then fill in DB credentials
-php -S localhost:8000 -t backend/public
+docker compose up -d --build           # API → http://localhost:8000/api/v1/health
+docker compose exec api php bin/create-admin.php --name="Me" --email="me@example.test" --password="<pw>" --role="super_admin"
+docker compose exec api php tests/run_tests.php
 ```
 
 Without the backend the public site still renders using its bundled fallback content.
@@ -40,13 +42,15 @@ Without the backend the public site still renders using its bundled fallback con
 
 ```bash
 npm run build:all    # builds site + admin into dist/ (admin at dist/admin)
-npm run preview      # serves dist/ at http://localhost:4173
+npm run serve        # serves dist/ at http://localhost:4173 with the same routing as Vercel
 ```
 
 ## Deployment
 
+**Step-by-step: [DEPLOYMENT.md](DEPLOYMENT.md).**
+
 - **Frontend + admin:** Vercel (config in `vercel.json`). `/api/*`, `/uploads/*` and `/storage/*`
-  are proxied to the PHP backend — replace `REPLACE-WITH-YOUR-BACKEND-DOMAIN` in `vercel.json`.
-- **Backend (PHP + MySQL):** any PHP host, e.g. Hostinger — see `deployment/hostinger-deployment.md`.
+  are proxied to the PHP backend. Replace `REPLACE-WITH-YOUR-BACKEND-DOMAIN` in `vercel.json`.
+- **Backend (PHP + MySQL):** Hostinger at `api.yourdomain.com`, using `deployment/api-subdomain/.htaccess`.
 
 Never commit `backend/.env`, database dumps, or anything under `backend/storage/private_uploads/`.

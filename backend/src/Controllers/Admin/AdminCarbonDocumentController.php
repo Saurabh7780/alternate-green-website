@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Admin;
 
+use App\Config\AppConfig;
 use App\Config\Database;
 use App\Exceptions\ApiException;
 use App\Exceptions\NotFoundException;
@@ -238,7 +239,7 @@ class AdminCarbonDocumentController
             }
         }
 
-        $filePath = (string)$version['file_path'];
+        $filePath = AppConfig::resolveStoragePath((string)$version['file_path']);
         if (!file_exists($filePath)) {
             throw new NotFoundException("Document file not found on secure storage.");
         }
@@ -314,7 +315,7 @@ class AdminCarbonDocumentController
             throw new NotFoundException("Document version with ID {$versionId} not found.");
         }
 
-        $filePath = (string)$version['file_path'];
+        $filePath = AppConfig::resolveStoragePath((string)$version['file_path']);
         $storedHash = (string)$version['sha256_hash'];
 
         if (!file_exists($filePath)) {
@@ -358,6 +359,7 @@ class AdminCarbonDocumentController
 
         $filePaths = $this->repo->delete($docId);
         foreach ($filePaths as $path) {
+            $path = AppConfig::resolveStoragePath((string)$path);
             if (file_exists($path)) {
                 @unlink($path);
             }
@@ -396,7 +398,7 @@ class AdminCarbonDocumentController
         $sha256 = hash_file('sha256', $file['tmp_name']);
 
         // Safe private storage path
-        $storageDir = dirname(__DIR__, 3) . '/backend/storage/private_uploads/projects/' . $projectId;
+        $storageDir = AppConfig::storagePath() . '/private_uploads/projects/' . $projectId;
         if (!is_dir($storageDir)) {
             mkdir($storageDir, 0755, true);
         }
@@ -413,7 +415,7 @@ class AdminCarbonDocumentController
 
         return [
             'version_number' => $verNum,
-            'file_path'      => $targetPath,
+            'file_path'      => AppConfig::toStorageRelative($targetPath),
             'filename'       => $originalFilename,
             'mime_type'      => $realMime,
             'file_size'      => (int)$file['size'],

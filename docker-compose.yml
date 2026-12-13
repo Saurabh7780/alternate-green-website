@@ -1,0 +1,40 @@
+# Local full-stack environment (PHP API + MariaDB) for development/testing.
+#   docker compose up -d --build
+#   API -> http://localhost:8000/api/v1/health
+# Then run the frontend with `npm run dev` / `npm run dev:admin` (they proxy /api to :8000)
+# or `npm run build:all && npm run serve` for a production-like preview.
+#
+# To load a database dump on first start, put a .sql file in docker/initdb/ (gitignored).
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: alternate_green_dev
+      MARIADB_USER: ag_local
+      MARIADB_PASSWORD: ag_local_pw
+      MARIADB_ROOT_PASSWORD: ag_local_root
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+
+  api:
+    build: ./docker/php
+    working_dir: /var/www/backend
+    command: php -S 0.0.0.0:8000 -t public public/index.php
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/backend
+      - ./docker/backend.env:/var/www/backend/.env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:

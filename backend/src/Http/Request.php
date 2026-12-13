@@ -95,6 +95,18 @@ class Request
         $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
         if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
             $ip = $_SERVER['HTTP_CF_CONNECTING_IP'];
+        } elseif (\App\Config\Env::get('TRUST_PROXY_HEADERS', false) === true) {
+            // Behind a reverse proxy (e.g. Vercel rewrites) REMOTE_ADDR is the proxy, so every visitor
+            // would share one rate-limit bucket. Use the client IP the proxy forwards instead.
+            foreach (['HTTP_X_VERCEL_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR'] as $header) {
+                if (!empty($_SERVER[$header])) {
+                    $candidate = trim(explode(',', (string)$_SERVER[$header])[0]);
+                    if (filter_var($candidate, FILTER_VALIDATE_IP)) {
+                        $ip = $candidate;
+                        break;
+                    }
+                }
+            }
         }
 
         return new self($method, $path, $_GET, $parsedBody, $headers, $ip);

@@ -1,0 +1,39 @@
+# ==============================================================================
+# Alternate Green — API-only subdomain (e.g. api.alternategreen.com) on Hostinger
+# Use this when the website + admin are hosted on Vercel and Vercel proxies
+# /api/* and /storage/* to this subdomain.
+#
+# Place in:  domains/api.<yourdomain>/public_html/.htaccess
+# Together with: public_html/api/index.php  (copy of deployment/api/index.php)
+# And the backend at: domains/api.<yourdomain>/backend/
+# ==============================================================================
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<FilesMatch "^\.|\.(env|sql|log|lock|json|md|yml|yaml|ini|sh)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # REST API and public CMS media both go to the PHP front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(api|storage/public)(/.*)?$ api/index.php [QSA,L]
+
+    # Anything else on this subdomain is not served
+    RewriteCond %{REQUEST_URI} !^/api/index\.php$
+    RewriteRule ^ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

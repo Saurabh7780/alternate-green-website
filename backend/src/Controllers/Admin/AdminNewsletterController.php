@@ -25,9 +25,9 @@ class AdminNewsletterController
      */
     public function index(Request $request): Response
     {
-        $stmt = $this->pdo->query("SELECT id, email, status, source, subscribed_at, created_at
+        $stmt = $this->pdo->query("SELECT id, email, status, source_page AS source, created_at AS subscribed_at, created_at
             FROM newsletter_subscribers
-            ORDER BY subscribed_at DESC, id DESC");
+            ORDER BY created_at DESC, id DESC");
         return Response::jsonSuccess($stmt->fetchAll());
     }
 
@@ -57,7 +57,7 @@ class AdminNewsletterController
      */
     public function export(Request $request): Response
     {
-        $stmt = $this->pdo->query("SELECT email, status, source, subscribed_at FROM newsletter_subscribers ORDER BY id ASC");
+        $stmt = $this->pdo->query("SELECT email, status, source_page AS source, created_at AS subscribed_at FROM newsletter_subscribers ORDER BY id ASC");
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         return Response::jsonSuccess([
