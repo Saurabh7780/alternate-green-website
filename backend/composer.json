@@ -1,0 +1,30 @@
+{
+  "name": "alternategreen/api-backend",
+  "description": "Production-grade REST API backend for Alternate Green public platform",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.2.0",
+    "ext-pdo": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "require-dev": {},
+
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/",
+      "Database\\Seeders\\": "database/seeders/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "App\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}

@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS job_applications (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    job_opening_id INT UNSIGNED NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(50) NULL,
+    linkedin_url VARCHAR(255) NULL,
+    cover_letter TEXT NULL,
+    resume_media_id INT UNSIGNED NULL,
+    private_resume_path VARCHAR(500) NOT NULL,
+    status ENUM('submitted', 'under_review', 'interview_scheduled', 'rejected', 'hired') NOT NULL DEFAULT 'submitted',
+    admin_notes TEXT NULL,
+    ip_address VARCHAR(45) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (job_opening_id) REFERENCES job_openings(id) ON DELETE RESTRICT,
+    FOREIGN KEY (resume_media_id) REFERENCES media(id) ON DELETE SET NULL,
+    INDEX idx_ja_opening (job_opening_id),
+    INDEX idx_ja_status (status),
+    INDEX idx_ja_email (email),
+    INDEX idx_ja_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

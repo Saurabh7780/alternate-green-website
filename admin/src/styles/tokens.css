@@ -1,0 +1,152 @@
+/* ==============================================================================
+   Alternate Green Enterprise Admin Portal — Classic Glassmorphism Design Tokens
+   Aesthetic: Frosted Glass Surfaces, Translucent Panels, Subtle Blur,
+              Refined Borders, Deep Forest Green & Pale Botanical Sage
+   Benchmark: High-end Environmental Verification & Climate Assurance Platform
+   ============================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------------
+     1. Brand & Corporate Color Palette (Alternate Green Specification)
+     -------------------------------------------------------------------------- */
+  --ag-primary-green: #158F4D;     /* Primary Green */
+  --ag-secondary-teal: #429C95;    /* Secondary Teal */
+  --ag-deep-forest: #095649;       /* Deep Forest */
+  --ag-bg-canvas: #F6F8F6;         /* Background */
+  --ag-surface-white: #FFFFFF;     /* Surface */
+  --ag-text-charcoal: #172A22;     /* Text */
+  --ag-text-subtle: #78857E;       /* Muted Text */
+  --ag-border-clean: #E7ECE8;      /* Clean Border */
+
+  --ag-forest-green: #095649;      /* Deep Forest Green (Primary Brand & Headings) */
+  --ag-emerald-primary: #158F4D;   /* Primary Emerald (Brand Accent & Active States) */
+  --ag-accent-green: #158F4D;      /* Vibrant Accent Green (Highlights & Progress) */
+  --ag-dark-botanical: #063930;    /* Deepest Forest Shadow */
+  --ag-soft-sage: #E8F1E8;         /* Pale Botanical Sage */
+  --ag-soft-mint: #EAF4EC;         /* Soft Mint Surface Tint */
+  --ag-warm-white: #F6F8F6;        /* Warm Botanical Off-White */
+
+  /* Legacy aliases for backward compatibility */
+  --ag-botanical-green: var(--ag-primary-green);
+  --ag-sage-green: var(--ag-soft-sage);
+  --ag-fresh-green: var(--ag-primary-green);
+
+  /* --------------------------------------------------------------------------
+     2. Canvas & Glass Surfaces (Classic Glassmorphism)
+     -------------------------------------------------------------------------- */
+  --ag-main-bg: #F6F8F6;                            /* Base warm off-white canvas */
+  --ag-secondary-bg: #EDF3EC;                       /* Deeper sage off-white */
+  
+  /* Frosted Glass Panels */
+  --ag-glass-bg: rgba(255, 255, 255, 0.85);         /* Standard frosted glass */
+  --ag-glass-strong: #FFFFFF;                       /* High-clarity solid white surface for dropdowns/modals */
+  --ag-glass-card: #FFFFFF;                         /* Card surface */
+  --ag-glass-sidebar: rgba(255, 255, 255, 0.95);    /* Sidebar frosted glass */
+  --ag-glass-header: rgba(255, 255, 255, 0.92);     /* Header frosted glass */
+  --ag-glass-input: #FFFFFF;                        /* Inputs & search launcher */
+  --ag-glass-hover: rgba(255, 255, 255, 0.98);      /* Hover state on glass surfaces */
+  --ag-glass-active: rgba(21, 143, 77, 0.08);       /* Active state with subtle emerald tint */
+
+  /* Fallback & component mappings */
+  --ag-card-bg: var(--ag-glass-card);
+  --ag-surface-mint: rgba(21, 143, 77, 0.06);
+  --ag-hover-bg: rgba(21, 143, 77, 0.04);
+  --ag-sidebar-bg: var(--ag-glass-sidebar);
+  --ag-header-bg: var(--ag-glass-header);
+
+  /* --------------------------------------------------------------------------
+     3. Glassmorphic Borders & Highlights
+     -------------------------------------------------------------------------- */
+  --ag-glass-border: #E7ECE8;                       /* Clean border */
+  --ag-glass-border-subtle: #E7ECE8;                /* Clean border */
+  --ag-glass-border-hover: rgba(21, 143, 77, 0.35); /* Focused or hovered border */
+  --ag-glass-border-active: #158F4D;                /* Active emerald border */
+
+  /* Legacy border aliases */
+  --ag-border-default: #E7ECE8;
+  --ag-border-subtle: #EDF1EE;
+  --ag-border-focus: #158F4D;
+
+  /* --------------------------------------------------------------------------
+     4. Backdrop Blur Tokens
+     -------------------------------------------------------------------------- */
+  --ag-glass-blur-sm: blur(8px);
+  --ag-glass-blur: blur(16px);
+  --ag-glass-blur-lg: blur(24px);
+
+  /* --------------------------------------------------------------------------
+     5. Layered Botanical Shadows & Inset Highlights
+     -------------------------------------------------------------------------- */
+  --ag-glass-shadow-sm: 0 4px 16px rgba(18, 61, 46, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ag-glass-shadow-md: 0 8px 28px rgba(18, 61, 46, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ag-glass-shadow-lg: 0 16px 40px rgba(18, 61, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ag-glass-shadow-hover: 0 12px 36px rgba(18, 61, 46, 0.09), inset 0 1px 0 rgba(255, 255, 255, 1.0);
+
+  /* Standard shadow aliases */
+  --ag-shadow-xs: var(--ag-glass-shadow-sm);
+  --ag-shadow-sm: var(--ag-glass-shadow-sm);
+  --ag-shadow-md: var(--ag-glass-shadow-md);
+  --ag-shadow-lg: var(--ag-glass-shadow-lg);
+
+  /* --------------------------------------------------------------------------
+     6. Text Hierarchy (High Readability & Contrast - Alternate Green Theme)
+     -------------------------------------------------------------------------- */
+  --ag-text-primary: #172A22;       /* Primary Text */
+  --ag-text-secondary: #425249;     /* Secondary Text */
+  --ag-text-muted: #78857E;         /* Muted Text */
+  --ag-text-inverse: #FFFFFF;       /* Pure White for buttons & dark tags */
+
+  /* --------------------------------------------------------------------------
+     7. Verification & Status Palette (Glass-Friendly)
+     -------------------------------------------------------------------------- */
+  --ag-status-success: #25845B;
+  --ag-status-success-bg: rgba(37, 132, 91, 0.12);
+  --ag-status-success-border: rgba(37, 132, 91, 0.28);
+
+  --ag-status-warning: #C98224;
+  --ag-status-warning-bg: rgba(201, 130, 36, 0.12);
+  --ag-status-warning-border: rgba(201, 130, 36, 0.28);
+
+  --ag-status-danger: #C94C4C;
+  --ag-status-danger-bg: rgba(201, 76, 76, 0.12);
+  --ag-status-danger-border: rgba(201, 76, 76, 0.28);
+
+  --ag-status-info: #2B7AA8;
+  --ag-status-info-bg: rgba(43, 122, 168, 0.12);
+  --ag-status-info-border: rgba(43, 122, 168, 0.28);
+
+  /* Standard status aliases */
+  --ag-success: var(--ag-status-success);
+  --ag-warning: var(--ag-status-warning);
+  --ag-danger: var(--ag-status-danger);
+  --ag-info: var(--ag-status-info);
+  --ag-highlight: var(--ag-accent-green);
+  --ag-sidebar: var(--ag-sidebar-bg);
+
+  /* --------------------------------------------------------------------------
+     8. Typography
+     -------------------------------------------------------------------------- */
+  --ag-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ag-font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+
+  /* --------------------------------------------------------------------------
+     9. Radii & Sizing
+     -------------------------------------------------------------------------- */
+  --ag-radius-sm: 6px;
+  --ag-radius-md: 10px;
+  --ag-radius-lg: 14px;
+  --ag-radius-xl: 18px;
+  --ag-radius-2xl: 22px;
+  --ag-radius-full: 9999px;
+
+  /* Layout Dimensions */
+  --ag-header-height: 64px;
+  --ag-sidebar-expanded-width: 254px;
+  --ag-sidebar-collapsed-width: 72px;
+  --ag-sidebar-width: 254px;
+
+  /* Transitions */
+  --ag-transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ag-transition-normal: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ag-transition-slow: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}

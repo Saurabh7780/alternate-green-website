@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS team_members (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    role VARCHAR(150) NOT NULL,
+    credentials VARCHAR(255) NOT NULL,
+    bio TEXT NOT NULL,
+    type ENUM('leadership', 'committee_head', 'auditor', 'advisor') NOT NULL DEFAULT 'leadership',
+    committee_title VARCHAR(200) NULL,
+    committee_scope TEXT NULL,
+    media_id INT UNSIGNED NULL,
+    image_url VARCHAR(500) NOT NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (media_id) REFERENCES media(id) ON DELETE SET NULL,
+    INDEX idx_team_type (type),
+    INDEX idx_team_sort (sort_order),
+    INDEX idx_team_active (is_active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

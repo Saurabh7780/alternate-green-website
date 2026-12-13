@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS media (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    uuid CHAR(36) NOT NULL UNIQUE,
+    disk VARCHAR(50) NOT NULL DEFAULT 'public',
+    path VARCHAR(500) NOT NULL,
+    filename VARCHAR(255) NOT NULL,
+    mime_type VARCHAR(100) NOT NULL,
+    file_size INT UNSIGNED NOT NULL,
+    dimensions VARCHAR(50) NULL,
+    alt_text VARCHAR(255) NULL,
+    caption VARCHAR(500) NULL,
+    is_private BOOLEAN NOT NULL DEFAULT FALSE,
+    uploaded_by INT UNSIGNED NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (uploaded_by) REFERENCES admin_users(id) ON DELETE SET NULL,
+    INDEX idx_media_uuid (uuid),
+    INDEX idx_media_private (is_private),
+    INDEX idx_media_mime (mime_type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

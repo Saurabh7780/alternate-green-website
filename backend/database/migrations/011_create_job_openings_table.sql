@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS job_openings (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    slug VARCHAR(200) NOT NULL UNIQUE,
+    title VARCHAR(200) NOT NULL,
+    sector VARCHAR(150) NOT NULL,
+    location VARCHAR(200) NOT NULL,
+    employment_type ENUM('Full-time', 'Part-time', 'Contract', 'Hybrid', 'Remote') NOT NULL DEFAULT 'Full-time',
+    description TEXT NOT NULL,
+    requirements TEXT NULL,
+    benefits TEXT NULL,
+    application_deadline DATE NULL,
+    status ENUM('draft', 'open', 'closed', 'archived') NOT NULL DEFAULT 'open',
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_job_slug (slug),
+    INDEX idx_job_status (status),
+    INDEX idx_job_sector (sector),
+    INDEX idx_job_deadline (application_deadline)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

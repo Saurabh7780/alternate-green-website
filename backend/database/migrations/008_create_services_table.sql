@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS services (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    badge VARCHAR(100) NULL,
+    summary TEXT NOT NULL,
+    icon_name VARCHAR(100) NULL,
+    cover_media_id INT UNSIGNED NULL,
+    steps JSON NULL,
+    standards JSON NULL,
+    faqs JSON NULL,
+    seo_title VARCHAR(255) NULL,
+    seo_description TEXT NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    status ENUM('draft', 'published', 'archived') NOT NULL DEFAULT 'published',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (cover_media_id) REFERENCES media(id) ON DELETE SET NULL,
+    INDEX idx_service_slug (slug),
+    INDEX idx_service_status (status),
+    INDEX idx_service_sort (sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
