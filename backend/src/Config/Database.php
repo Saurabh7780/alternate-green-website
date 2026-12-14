@@ -47,6 +47,10 @@ class Database
 
         try {
             self::$instance = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+            // Match the connection collation to the tables (utf8mb4_unicode_ci). Newer MariaDB/MySQL
+            // default to a different collation, which makes comparisons between query parameters
+            // and text literals fail with "Illegal mix of collations" (error 1271).
+            self::$instance->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
             return self::$instance;
         } catch (PDOException $e) {
             // Mask database credentials and internal details in production

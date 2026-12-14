@@ -45,12 +45,9 @@ class AuthController
         // 1. Check brute force rate limit
         LoginThrottler::check($ip, $email);
 
-        // 2. Lookup administrator account (support exact email or common admin aliases)
-        $stmt = $this->pdo->prepare("SELECT * FROM admin_users 
-            WHERE email = :email 
-               OR (role = 'super_admin' AND :alias IN ('admin', 'admin@alternategreen.com', 'admin@alternategreen.test'))
-            ORDER BY id ASC LIMIT 1");
-        $stmt->execute(['email' => $email, 'alias' => $email]);
+        // 2. Lookup administrator account by exact email
+        $stmt = $this->pdo->prepare("SELECT * FROM admin_users WHERE email = :email LIMIT 1");
+        $stmt->execute(['email' => $email]);
         $user = $stmt->fetch();
 
         // 3. Password verification
